@@ -1,0 +1,30 @@
+# Build output
+/target/
+android/build/
+android/.gradle/
+android/app/build/
+android/core/build/
+android/.kotlin/
+*.class
+*.apk
+*.aab
+*.so
+
+# Local machine and IDE files
+local.properties
+.idea/
+*.iml
+.DS_Store
+.vscode/
+
+# Secrets and signing material: never committed
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+*keystore*.properties
+.env
+.env.*
+secrets.*
+google-services.json

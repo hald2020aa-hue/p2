@@ -1,0 +1,3 @@
+[env]
+# AWS-LC seeds from the system's generator only (upstream MDM's setting, #1123).
+AWS_LC_SYS_NO_JITTER_ENTROPY = "1"
