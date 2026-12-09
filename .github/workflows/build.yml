@@ -212,6 +212,7 @@ jobs:
       - name: Screenshots in the log
         if: always()
         run: |
+          sudo apt-get install -y imagemagick >/dev/null 2>&1 || true
           for n in 01-phone-start 05-add-dialog 06-downloading 07-completed 09-fold-unfolded 02-settings 03-scheduler 04-browser; do
             f="$RUNNER_TEMP/emulator/$n.png"
             [ -f "$f" ] || continue
