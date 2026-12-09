@@ -120,6 +120,7 @@ fun Root(controller: Controller, intent: Intent?, consume: () -> Unit) {
     }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(p.background).windowInsetsPadding(WindowInsets.safeDrawing)) {
+        val windowHeight = maxHeight
         val layout = PaneLayout.of(maxWidth.value, maxHeight.value, hinge)
         val selected = state.downloads.firstOrNull { it.id == ui.selected }
         Box(Modifier.fillMaxSize().background(
@@ -142,7 +143,7 @@ fun Root(controller: Controller, intent: Intent?, consume: () -> Unit) {
                                 Tab.HOME -> HomeScreen(state, ui)
                                 Tab.SCHEDULER -> SchedulerScreen(state, controller, ui)
                                 Tab.FILES -> FilesScreen(state, ui, controller)
-                                else -> if (layout.twoPane) TwoPane(state, controller, ui, actions, layout.listWidthDp.dp, maxHeight)
+                                else -> if (layout.twoPane) TwoPane(state, controller, ui, actions, layout.listWidthDp.dp, windowHeight)
                                 else DownloadsTab(state, controller, ui, actions)
                             }
                         }

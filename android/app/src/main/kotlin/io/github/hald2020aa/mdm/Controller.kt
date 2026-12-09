@@ -150,11 +150,11 @@ class Controller(private val context: Context) {
         coordinator.setNetwork(stateOf(manager.getNetworkCapabilities(manager.activeNetwork)))
         manager.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
             override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
-                run { setNetwork(stateOf(capabilities)) }
+                this@Controller.run { setNetwork(stateOf(capabilities)) }
             }
 
             override fun onLost(network: Network) {
-                run { setNetwork(NetState(connected = false, metered = false)) }
+                this@Controller.run { setNetwork(NetState(connected = false, metered = false)) }
             }
         })
     }
