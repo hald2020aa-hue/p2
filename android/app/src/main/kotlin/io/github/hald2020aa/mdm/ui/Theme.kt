@@ -2,6 +2,9 @@ package io.github.hald2020aa.mdm.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -59,6 +62,9 @@ fun MdmTheme(style: ThemeStyle, glow: Boolean, content: @Composable () -> Unit) 
         medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(20.dp), extraLarge = RoundedCornerShape(24.dp),
     )
     CompositionLocalProvider(LocalPalette provides p) {
-        MaterialTheme(colorScheme = scheme, shapes = shapes, content = content)
+        MaterialTheme(colorScheme = scheme, shapes = shapes) {
+            // Without a surface, text would default to black on the dark background.
+            Surface(Modifier.fillMaxSize(), color = p.background, contentColor = p.text, content = content)
+        }
     }
 }
