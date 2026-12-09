@@ -207,6 +207,19 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash tools/ci/emulator-smoke.sh android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/emulator"
+      # Small copies of the key screenshots, printed into the log so they can be inspected
+      # without downloading the artifact.
+      - name: Screenshots in the log
+        if: always()
+        run: |
+          for n in 01-phone-start 05-add-dialog 06-downloading 07-completed 09-fold-unfolded 02-settings 03-scheduler 04-browser; do
+            f="$RUNNER_TEMP/emulator/$n.png"
+            [ -f "$f" ] || continue
+            echo "SHOT-BEGIN $n"
+            convert "$f" -resize 600x600 -quality 60 jpg:- | base64 -w0
+            echo
+            echo "SHOT-END $n"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
